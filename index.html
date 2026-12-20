@@ -31,7 +31,47 @@ const say=(id,s)=>$(id).textContent=s,choose=(en,te)=>lang==='te'&&te?te:en;
 async function renderPublic(){const [p,u,i]=await Promise.all([db.from('projects').select('id,title,title_te,description,description_te,status').eq('is_published',true).order('created_at',{ascending:false}),db.from('updates').select('id,title,title_te,content,content_te,published_at').eq('is_published',true).order('published_at',{ascending:false}),db.from('village_indicators').select('indicator_name,indicator_name_te,indicator_value,unit,verified_on').eq('verified',true).order('created_at',{ascending:false})]);let ps=p.data||[],us=u.data||[],is=i.data||[];if(ps.length)$('projectPublic').innerHTML=ps.map(x=>'<article class="card project"><div class="projectTop">🌱</div><div class="projectBody"><span class="status">'+safe(x.status.replaceAll('_',' '))+'</span><h3>'+safe(choose(x.title,x.title_te))+'</h3><p>'+safe(choose(x.description,x.description_te))+'</p></div></article>').join('');if(us.length)$('updatesPublic').innerHTML=us.map(x=>'<div class="update"><span class="date">'+(x.published_at?safe(new Date(x.published_at).toLocaleDateString()):'UPDATE')+'</span><div><h3>'+safe(choose(x.title,x.title_te))+'</h3><p>'+safe(choose(x.content,x.content_te))+'</p></div></div>').join('');$('metricHouseholds').textContent=is.find(x=>/household/i.test(x.indicator_name))?.indicator_value??'—';$('metricNeeds').textContent=is.length;$('metricProjects').textContent=ps.filter(x=>x.status==='in_progress').length;$('metricUpdates').textContent=us.length;$('indicatorPublic').innerHTML=is.map(x=>'<div class="adminitem"><b>'+safe(choose(x.indicator_name,x.indicator_name_te))+'</b><span>'+safe(x.indicator_value)+' '+safe(x.unit)+' · '+safe(x.verified_on||'')+'</span></div>').join('');}
 $('contactForm').onsubmit=async e=>{e.preventDefault();$('sendEnquiry').disabled=true;say('formmsg','Submitting…');let {error}=await db.from('volunteer_enquiries').insert({full_name:$('name').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim()||null,village:'Ippagunta',interests:$('topic').value,message:$('message').value.trim(),status:'new'});$('sendEnquiry').disabled=false;if(error){say('formmsg','Submission failed. Please try again later.');console.error(error);}else{e.target.reset();say('formmsg','Thank you. Your enquiry has been submitted.');}};
 $('adminSignIn').onclick=async()=>{say('adminLoginMsg','Signing in…');let {data,error}=await db.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPassword').value});if(error){say('adminLoginMsg','Login failed. Check your credentials.');return;}await checkAdmin(data.user);};
-async function checkAdmin(user){let {data,error}=await db.from('admin_profiles').select('full_name,role,is_active').eq('user_id',user.id).maybeSingle();if(error||!data||!data.is_active){await db.auth.signOut();say('adminLoginMsg','This account is not authorised as an active administrator.');return;}$('adminLogin').classList.add('hidden');$('adminConsole').classList.remove('hidden');$('adminWelcome').textContent='Signed in: '+(data.full_name||user.email)+' • '+data.role;await loadAdmin();}
+async function checkAdmin(user) {
+    if (!user) {
+        say('adminLoginMsg', 'No authenticated user found.');
+        return;
+    }
+
+    console.log('Authenticated user ID:', user.id);
+
+    const { data, error } = await db
+        .from('admin_profiles')
+        .select('full_name, role, is_active')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+    if (error) {
+        console.error('Admin profile query error:', error);
+        say('adminLoginMsg', 'Profile check failed: ' + error.message);
+        return;
+    }
+
+    console.log('Admin profile:', data);
+
+    if (!data) {
+        say('adminLoginMsg', 'No admin profile found for this account.');
+        return;
+    }
+
+    if (data.is_active !== true ||
+        !['super_admin', 'editor'].includes(data.role)) {
+        say('adminLoginMsg', 'Profile found, but role or active status is invalid.');
+        return;
+    }
+
+    $('adminLogin').classList.add('hidden');
+    $('adminConsole').classList.remove('hidden');
+
+    $('adminWelcome').textContent =
+        'Signed in: ' + (data.full_name || user.email) + ' • ' + data.role;
+
+    await loadAdmin();
+}
 $('adminSignOut').onclick=async()=>{await db.auth.signOut();$('adminConsole').classList.add('hidden');$('adminLogin').classList.remove('hidden');say('adminLoginMsg','Signed out.');};
 async function loadAdmin(){let [v,p,u,i]=await Promise.all([db.from('volunteer_enquiries').select('id,full_name,phone,email,interests,message,status').order('created_at',{ascending:false}).limit(100),db.from('projects').select('id,title,status,is_published').order('created_at',{ascending:false}),db.from('updates').select('id,title,is_published').order('created_at',{ascending:false}),db.from('village_indicators').select('id,indicator_name,indicator_value,unit,verified').order('created_at',{ascending:false})]);if(v.error){say('adminMsg','Could not load enquiries: '+v.error.message);return;}$('enquiryList').innerHTML=(v.data||[]).map(x=>'<div class="adminitem"><span><b>'+safe(x.full_name)+'</b> · '+safe(x.phone)+'<br>'+safe(x.email||'')+' · '+safe(x.interests)+'<p>'+safe(x.message)+'</p></span><select data-enq="'+x.id+'"><option value="new">new</option><option value="contacted">contacted</option><option value="approved">approved</option><option value="closed">closed</option></select></div>').join('')||'No enquiries yet.';$('enquiryList').querySelectorAll('[data-enq]').forEach(el=>el.onchange=async()=>{let {error}=await db.from('volunteer_enquiries').update({status:el.value}).eq('id',el.dataset.enq);say('adminMsg',error?'Update failed: '+error.message:'Enquiry status updated.');});let rows=[...(p.data||[]).map(x=>({k:'projects',n:x.title,s:x.status,id:x.id})),...(u.data||[]).map(x=>({k:'updates',n:x.title,s:x.is_published?'published':'draft',id:x.id})),...(i.data||[]).map(x=>({k:'village_indicators',n:x.indicator_name,s:x.verified?'verified':'unverified',id:x.id}))];$('contentList').innerHTML=rows.map(x=>'<div class="adminitem"><span>'+safe(x.k)+' · '+safe(x.n)+' ('+safe(x.s)+')</span><button data-table="'+x.k+'" data-id="'+x.id+'">Delete</button></div>').join('')||'No records yet.';$('contentList').querySelectorAll('[data-table]').forEach(el=>el.onclick=async()=>{if(!confirm('Delete this record?'))return;let {error}=await db.from(el.dataset.table).delete().eq('id',el.dataset.id);say('adminMsg',error?'Delete failed: '+error.message:'Record deleted.');if(!error){await loadAdmin();await renderPublic();}});}
 $('projectForm').onsubmit=async e=>{e.preventDefault();let {error}=await db.from('projects').insert({title:$('pTitle').value.trim(),title_te:$('pTitleTe').value.trim()||null,description:$('pDesc').value.trim(),description_te:$('pDescTe').value.trim()||null,category:$('pCategory').value.trim()||'General',village:'Ippagunta',status:$('pStatus').value,is_published:$('pPublish').checked});say('adminMsg',error?'Project save failed: '+error.message:'Project saved.');if(!error){e.target.reset();await loadAdmin();await renderPublic();}};
