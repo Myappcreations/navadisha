@@ -1,0 +1,484 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174d35"><title>NAVADISHA Foundation | Ippagunta</title>
+<style>
+:root{--g:#174d35;--g2:#236847;--gold:#c69b42;--ink:#1c2b23;--muted:#637168;--paper:#fbfcf8;--line:#e2e9e2}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1120px,92%);margin:auto}.top{background:var(--g);color:white;padding:8px;font-size:13px}.nav{position:sticky;top:0;background:#fbfcf8f2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}.navin{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-weight:900;color:var(--g)}.brand small{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted)}.links{display:flex;gap:16px;font-size:13px;font-weight:700}.btn{display:inline-block;border:0;border-radius:99px;padding:11px 17px;font-weight:750;font-size:13px;cursor:pointer}.primary{background:var(--g);color:white}.outline{border:1px solid #b8c9bc;color:var(--g);background:white}.lang{border:1px solid var(--line);border-radius:99px;background:white;padding:8px 12px;color:var(--g);font-weight:800}.hero{padding:75px 0;background:linear-gradient(120deg,#f7faf4,#eaf3ec)}
+.hero{position:relative;overflow:hidden;padding:78px 0 72px;background:radial-gradient(circle at 80% 10%,#fff7df 0,transparent 26%),linear-gradient(120deg,#fbfcf8 0%,#edf5ec 58%,#e4efe5 100%)}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #d6e5d6;border-radius:50%;right:-170px;bottom:-190px;pointer-events:none}
+.heroCopy{position:relative;z-index:1}
+.heroDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:7px}
+.heroBrand{font-size:13px;letter-spacing:.16em;font-weight:900;color:var(--gold);margin-top:24px}
+.heroBrand span{display:block;letter-spacing:0;font-size:12px;color:var(--g2);margin-top:4px}
+.hero h1{max-width:650px;font-size:clamp(38px,5.2vw,65px);letter-spacing:-.035em;margin:13px 0 18px}
+.heroCopy>p{max-width:570px;font-size:17px;line-height:1.75;color:#53665a}
+.heroActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.heroLocation{margin-top:25px;font-size:12px;color:#64766a;font-weight:650}
+.heroLocation span{color:var(--gold);font-size:17px;margin-right:5px}
+.heroArtwork{height:390px;position:relative;overflow:hidden;border-radius:30px;background:linear-gradient(180deg,#dceee7 0%,#f6efd9 72%,#d8e8c9 72%);box-shadow:0 22px 55px #174d3520;border:1px solid #ffffffa8}
+.sun{position:absolute;right:16%;top:11%;width:65px;height:65px;border-radius:50%;background:#e9c875;box-shadow:0 0 0 13px #e9c87530}
+.hill{position:absolute;bottom:28%;width:115%;height:48%;border-radius:50% 50% 0 0}
+.hillBack{left:-25%;background:#a8c99d;transform:rotate(-7deg)}
+.hillFront{left:15%;bottom:19%;background:#6eaa78;transform:rotate(7deg)}
+.fieldLines{position:absolute;left:-10%;right:-10%;bottom:-20%;height:48%;background:repeating-linear-gradient(168deg,transparent 0 17px,#f4edc9 18px 20px,transparent 21px 37px);opacity:.8;transform:rotate(-5deg)}
+.villageHouse{position:absolute;z-index:2;bottom:34%;width:90px;height:70px;background:#fffaf0;border:3px solid #fff;border-radius:5px;box-shadow:0 7px 14px #174d3520}
+.villageHouse:before{content:"";position:absolute;left:-10px;top:-28px;width:104px;height:42px;background:#b76f4d;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.villageHouse span{position:absolute;left:35px;bottom:0;width:21px;height:38px;background:#8b684b;border-radius:3px 3px 0 0}
+.houseOne{left:19%}.houseTwo{right:17%;bottom:29%;transform:scale(.78)}
+.tree{position:absolute;z-index:3;color:#34794a;font-size:62px;text-shadow:0 5px 0 #24613c;line-height:1}
+.treeOne{left:8%;bottom:31%}.treeTwo{right:8%;bottom:28%;font-size:50px}
+.artLabel{position:absolute;z-index:4;left:22px;bottom:20px;padding:12px 16px;border-radius:13px;background:#ffffffed;color:var(--g);box-shadow:0 8px 25px #173e2b18}
+.artLabel b,.artLabel small{display:block}.artLabel small{font-size:10px;color:var(--muted);margin-top:2px}
+@media(max-width:800px){.hero{padding:48px 0}.heroArtwork{height:285px}.heroCopy>p{font-size:15px}}
+.heroGrid,.split,.about{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}.eyebrow,.kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--g2);font-weight:900}h1{font-size:clamp(40px,5vw,64px);line-height:1.05;color:var(--g);margin:15px 0}h2{font-size:clamp(29px,3.5vw,42px);line-height:1.12;color:var(--g);margin:10px 0}p{color:var(--muted)}.visual{min-height:320px;border-radius:26px;background:linear-gradient(145deg,#1d5b3c,#0f3827);display:grid;place-items:center;font-size:90px;color:white}.trust{padding:18px 0;background:white}.trustgrid,.grid3,.metrics,.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.trustgrid div{font-weight:700;font-size:13px}.trustgrid span{font-size:21px;margin-right:7px}section{padding:65px 0}.card,.dash{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 20px #123b2a0a}.card h3{color:var(--g);margin:9px 0}.card p{font-size:14px;margin:0}.ico{font-size:26px;background:#eaf3ec;border-radius:12px;padding:8px;display:inline-block}.aboutVisual{min-height:250px;border-radius:24px;background:#eaf3ec;display:grid;place-items:center;padding:25px}.quote{background:white;padding:22px;border-radius:16px;color:var(--g);font-size:20px;font-weight:800}.village{background:#f0f6ef}.metrics{grid-template-columns:repeat(4,1fr)}.metric{padding:14px;background:#f7faf6;border-radius:12px}.metric b{display:block;font-size:24px;color:var(--g)}.metric span{font-size:12px;color:var(--muted)}.note{background:#fff9e9;border-left:3px solid var(--gold);padding:13px;border-radius:0 10px 10px 0;font-size:12px;color:#6c5b35;margin-top:16px}.project{padding:0;overflow:hidden}.projectTop{height:100px;background:#eaf3ec;display:grid;place-items:center;font-size:40px}.projectBody{padding:17px}.status{font-size:10px;color:#80601d;background:#fff4d8;padding:5px 8px;border-radius:99px}.update,.adminitem{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.update h3{font-size:15px;color:var(--g);margin:0}.update p{font-size:13px;margin:3px 0}.date{background:#eaf3ec;color:var(--g);padding:8px;border-radius:10px;font-size:11px;align-self:flex-start}.callout{background:var(--g);color:white;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:18px}.callout h2{color:white;margin:0}.callout p{color:#d7e6d9}.callout .btn{background:#f1d58d;color:#173e2b}.field{margin:10px 0}.field label,.adminbox label{display:block;font-size:12px;font-weight:800;color:#405348}.field input,.field textarea,.field select,.adminbox input,.adminbox textarea,.adminbox select{width:100%;padding:11px;border:1px solid #dce6dc;border-radius:10px;background:white}.field textarea,.adminbox textarea{min-height:85px}.formgrid,.adminrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.msg{font-size:12px;color:var(--g);min-height:20px}footer{background:#102f21;color:#d9e7dc;padding:35px 0}footer p{color:#b8cbbd;font-size:13px}.foot{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:30px}.footerGrid>div{min-width:0}.footerBottom{border-top:1px solid #31513e;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px;color:#b8cbbd}.footerBottom a{color:#f1d58d;font-weight:700}.links a{padding:7px 0}.links a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}.adminbox{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.hidden{display:none!important}.adminitem{font-size:13px;align-items:center}.adminitem button{border:1px solid #b8c9bc;border-radius:8px;padding:6px;background:white;color:var(--g)}#menuBtn{display:none}.membersGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:25px}.memberCard{text-align:center;background:white;border:1px solid var(--line);border-radius:18px;padding:20px 14px;box-shadow:0 5px 20px #123b2a0a}.memberPhoto{width:104px;height:104px;margin:0 auto 13px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#eaf3ec,#f8f1dc);border:3px solid #d8e6d9;color:var(--g);font-size:28px;font-weight:900}.memberCard h3{margin:6px 0;color:var(--g);font-size:17px}.memberCard p{margin:0;font-size:13px}@media(max-width:800px){.membersGrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.membersGrid{gap:10px}.memberCard{padding:15px 8px}.memberPhoto{width:82px;height:82px}}@media(max-width:800px){#menuBtn{display:inline-block}.links{display:none;flex-wrap:wrap;gap:8px 16px;padding:10px 0}.links.open{display:flex}.heroGrid,.split,.about{grid-template-columns:1fr}.grid3,.projects{grid-template-columns:1fr 1fr}.footerGrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.metrics{grid-template-columns:1fr 1fr}.grid3,.projects,.formgrid,.adminrow,.footerGrid{grid-template-columns:1fr}.full{grid-column:auto}.callout{display:block}.hero{padding:48px 0}.visual{min-height:220px}.links{width:100%}.navin>div:last-child{margin-left:auto}.footerBottom{font-size:10px}}
+</style></head><body>
+<div class="top"><div class="wrap">Working with communities. Building stronger villages. <span style="float:right">Prakasam District, Andhra Pradesh, India</span></div></div>
+<header class="nav"><div class="wrap navin"><a class="brand" href="#home">న NAVADISHA<small>PRAJA ABHYUDAYA FOUNDATION</small></a><button class="lang" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><div class="links" id="navlinks"><a href="#about" data-en="About" data-te="మా గురించి">About</a><a href="#focus" data-en="Our Work" data-te="మా కార్యక్రమాలు">Our Work</a><a href="#village" data-en="Village Dashboard" data-te="గ్రామ డాష్‌బోర్డ్">Village Dashboard</a><a href="#villageProfile" data-en="Village Profile" data-te="గ్రామ వివరాలు">Village Profile</a><a href="#transparency" data-en="Transparency" data-te="పారదర్శకత">Transparency</a><a href="#foundingMembers" data-en="Founding Members" data-te="వ్యవస్థాపక సభ్యులు">Founding Members</a><a href="#contact" data-en="Contact" data-te="సంప్రదించండి">Contact</a><a href="#adminArea" data-en="Admin" data-te="అడ్మిన్">Admin</a></div><div><button class="lang" id="langBtn">తెలుగు</button> <a class="btn primary" href="#volunteer">Join Us ↗</a></div></div></header>
+<main>
+<section class="hero" id="home">
+  <div class="wrap heroGrid">
+    <div class="heroCopy">
+      <div class="eyebrow" data-en="A COMMUNITY-LED DEVELOPMENT INITIATIVE" data-te="ప్రజల భాగస్వామ్యంతో గ్రామ అభివృద్ధి కార్యక్రమం"><span class="heroDot"></span> A COMMUNITY-LED DEVELOPMENT INITIATIVE</div>
+      <div class="heroBrand">NAVADISHA <span>ప్రజా అభ్యుదయ ఫౌండేషన్</span></div>
+      <h1 data-en="Our village. Our responsibility. Our shared future."
+          data-te="మన ఊరు. మన బాధ్యత. మనందరి ఉజ్వల భవిష్యత్తు.">Our village. Our responsibility. Our shared future.</h1>
+      <p data-en="Working together with people to build a stronger Ippagunta through education, health, sanitation, livelihoods and essential public facilities."
+         data-te="విద్య, ఆరోగ్యం, పారిశుధ్యం, ఉపాధి మరియు ప్రాథమిక ప్రజా సదుపాయాల అభివృద్ధి కోసం ప్రజలతో కలిసి బలమైన ఇప్పగుంట నిర్మాణానికి కృషి చేస్తున్నాము.">Working together with people to build a stronger Ippagunta through education, health, sanitation, livelihoods and essential public facilities.</p>
+      <div class="heroActions">
+        <a class="btn primary" href="#about" data-en="Discover NAVADISHA →" data-te="నవదిశ గురించి తెలుసుకోండి →">Discover NAVADISHA →</a>
+        <a class="btn outline" href="#villageProfile" data-en="Explore our village" data-te="మన గ్రామం గురించి">Explore our village</a>
+      </div>
+      <div class="heroLocation"><span>⌖</span> <span data-en="Ippagunta · Ponnaluru Mandal · Prakasam District, Andhra Pradesh" data-te="ఇప్పగుంట · పొన్నలూరు మండలం · ప్రకాశం జిల్లా · ఆంధ్రప్రదేశ్">Ippagunta · Ponnaluru Mandal · Prakasam District, Andhra Pradesh</span></div>
+    </div>
+    <div class="heroArtwork" role="img" aria-label="Illustration representing a village, green fields and community development">
+      <div class="sun"></div><div class="hill hillBack"></div><div class="hill hillFront"></div>
+      <div class="fieldLines"></div>
+      <div class="villageHouse houseOne"><span></span></div><div class="villageHouse houseTwo"><span></span></div>
+      <div class="tree treeOne">●</div><div class="tree treeTwo">●</div>
+      <div class="artLabel"><b>మన ఊరు · మన బాధ్యత</b><small data-en="Growing together, moving forward" data-te="కలిసి ఎదుగుదాం · కలిసి ముందుకు సాగుదాం">Growing together, moving forward</small></div>
+    </div>
+  </div>
+</section>
+<div class="trust"><div class="wrap trustgrid"><div>🤝 Community participation first</div><div>🌱 Practical, measurable development</div><div>🔎 Open and accountable working</div></div></div>
+<section id="about">
+  <div class="wrap about">
+    <div class="aboutVisual">
+      <div class="quote" data-en="“Our village, our responsibility. Our progress, everyone's participation.”" data-te="“మన ఊరు — మన బాధ్యత. మన అభివృద్ధి — మనందరి భాగస్వామ్యం.”">“Our village, our responsibility. Our progress, everyone's participation.”</div>
+    </div>
+    <div>
+      <div class="kicker" data-en="ABOUT NAVADISHA" data-te="నవదిశ గురించి">ABOUT NAVADISHA</div>
+      <h2 data-en="Rooted in our village. Working towards shared progress." data-te="మన ఊరి అనుబంధంతో... సమష్టి అభివృద్ధి దిశగా.">Rooted in our village. Working towards shared progress.</h2>
+      <p data-en="NAVADISHA PRAJA ABHYUDAYA FOUNDATION is an initiative built around a simple belief: lasting village development begins when people come together. Starting with Ippagunta, we aim to understand local needs and encourage practical, community-led efforts that improve everyday life."
+         data-te="గ్రామ అభివృద్ధి ప్రజలందరూ కలిసి పనిచేసినప్పుడే స్థిరంగా సాధ్యమవుతుందనే ఆలోచనతో NAVADISHA PRAJA ABHYUDAYA FOUNDATION ప్రారంభించబడింది. ఇప్పగుంటతో ప్రారంభించి, స్థానిక అవసరాలను తెలుసుకొని, ప్రజల భాగస్వామ్యంతో రోజువారీ జీవితాన్ని మెరుగుపరిచే ఆచరణాత్మక కార్యక్రమాలను ప్రోత్సహించడం మా లక్ష్యం.">NAVADISHA PRAJA ABHYUDAYA FOUNDATION is an initiative built around a simple belief: lasting village development begins when people come together. Starting with Ippagunta, we aim to understand local needs and encourage practical, community-led efforts that improve everyday life.</p>
+      <ul>
+        <li data-en="Listen to residents and understand local priorities." data-te="గ్రామ ప్రజల మాటలు విని, స్థానిక అవసరాలు మరియు ప్రాధాన్యతలను తెలుసుకోవడం.">Listen to residents and understand local priorities.</li>
+        <li data-en="Encourage inclusive participation and responsible partnerships." data-te="అందరి భాగస్వామ్యాన్ని మరియు బాధ్యతాయుతమైన భాగస్వామ్య సంబంధాలను ప్రోత్సహించడం.">Encourage inclusive participation and responsible partnerships.</li>
+        <li data-en="Work transparently and share verified information and progress." data-te="పారదర్శకంగా పనిచేస్తూ, ధృవీకరించిన సమాచారం మరియు పురోగతిని పంచుకోవడం.">Work transparently and share verified information and progress.</li>
+      </ul>
+      <p class="note" data-en="Our work begins in Ippagunta, with the belief that meaningful change grows through collective effort." data-te="సమష్టి కృషితోనే అర్థవంతమైన మార్పు సాధ్యమనే నమ్మకంతో మా ప్రయాణం ఇప్పగుంటలో ప్రారంభమవుతుంది.">Our work begins in Ippagunta, with the belief that meaningful change grows through collective effort.</p>
+    </div>
+  </div>
+</section>
+<section id="visionMission" style="background:#f7faf5">
+  <div class="wrap">
+    <div class="kicker" data-en="OUR PURPOSE" data-te="మా లక్ష్యం">OUR PURPOSE</div>
+    <h2 data-en="A clear direction for lasting village development." data-te="గ్రామ అభివృద్ధికి స్పష్టమైన దిశ.">A clear direction for lasting village development.</h2>
+    <p data-en="We believe meaningful progress begins with people, shared responsibility and practical action." data-te="ప్రజల భాగస్వామ్యం, ఉమ్మడి బాధ్యత మరియు ఆచరణాత్మక కృషితోనే నిజమైన అభివృద్ధి సాధ్యమని మేము విశ్వసిస్తున్నాము.">We believe meaningful progress begins with people, shared responsibility and practical action.</p>
+    <div class="grid3">
+      <div class="card">
+        <span class="ico">🌱</span>
+        <h3 data-en="Our Vision" data-te="మా దార్శనికత">Our Vision</h3>
+        <p data-en="To contribute to a healthy, educated, inclusive and self-reliant village where every person has the opportunity to live with dignity." data-te="ప్రతి ఒక్కరికీ గౌరవంగా జీవించే అవకాశం కలిగేలా, ఆరోగ్యవంతమైన, విద్యావంతమైన, సమానత్వంతో కూడిన, స్వయం సమృద్ధి గ్రామ నిర్మాణానికి తోడ్పడటం.">To contribute to a healthy, educated, inclusive and self-reliant village where every person has the opportunity to live with dignity.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🤝</span>
+        <h3 data-en="Our Mission" data-te="మా కార్యాచరణ లక్ష్యం">Our Mission</h3>
+        <p data-en="To understand community needs, bring people together and support practical initiatives in education, healthcare, sanitation, livelihoods and public facilities." data-te="గ్రామ ప్రజల అవసరాలను తెలుసుకొని, అందరినీ కలుపుకొని విద్య, ఆరోగ్యం, పారిశుధ్యం, ఉపాధి మరియు ప్రజా సదుపాయాల అభివృద్ధికి ఆచరణాత్మక కార్యక్రమాలకు తోడ్పడటం.">To understand community needs, bring people together and support practical initiatives in education, healthcare, sanitation, livelihoods and public facilities.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🧭</span>
+        <h3 data-en="Our Values" data-te="మా విలువలు">Our Values</h3>
+        <p data-en="Community participation, transparency, accountability, equality, compassion and responsible use of resources guide our work." data-te="ప్రజల భాగస్వామ్యం, పారదర్శకత, జవాబుదారీతనం, సమానత్వం, మానవతా దృక్పథం మరియు వనరుల బాధ్యతాయుత వినియోగం మా పనికి మార్గదర్శకాలు.">Community participation, transparency, accountability, equality, compassion and responsible use of resources guide our work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="focus" style="background:white"><div class="wrap"><div class="kicker" data-en="OUR FOCUS" data-te="మా ప్రాధాన్యతలు">OUR FOCUS</div><h2 data-en="Basic needs. Meaningful progress." data-te="ప్రాథమిక అవసరాలు. అర్థవంతమైన అభివృద్ధి.">Basic needs. Meaningful progress.</h2><p data-en="We will prioritise work based on community input, feasibility and available resources." data-te="ప్రజల అభిప్రాయాలు, సాధ్యాసాధ్యాలు మరియు అందుబాటులో ఉన్న వనరుల ఆధారంగా పనులకు ప్రాధాన్యత ఇస్తాము.">We will prioritise work based on community input, feasibility and available resources.</p><div class="grid3"><div class="card"><span class="ico">📚</span><h3 data-en="Education" data-te="విద్య">Education</h3><p data-en="Learning support, educational resources and opportunities for children and youth." data-te="పిల్లలు మరియు యువతకు అభ్యాస సహాయం, విద్యా వనరులు మరియు అవకాశాలు.">Learning support, educational resources and opportunities for children and youth.</p></div><div class="card"><span class="ico">🚰</span><h3>Water & Sanitation</h3><p>Support community efforts for safe water, clean surroundings and better sanitation.</p></div><div class="card"><span class="ico">🩺</span><h3>Health & Wellbeing</h3><p>Awareness, preventive health activities and links to available services.</p></div></div></div></section>
+<section class="village" id="village"><div class="wrap"><div class="kicker" data-en="OUR STARTING POINT" data-te="మా ప్రారంభ స్థానం">OUR STARTING POINT</div><h2 data-en="Ippagunta Village Dashboard" data-te="ఇప్పగుంట గ్రామ వివరాలు">Ippagunta Village Dashboard</h2><p data-en="Verified figures only. Data will be added with source and date after field checks." data-te="ధృవీకరించిన వివరాలనే ప్రదర్శిస్తాము. క్షేత్రస్థాయి పరిశీలన తర్వాత ఆధారం, తేదీతో సమాచారం చేర్చబడుతుంది.">Verified figures only. Data will be added with source and date after field checks.</p><div class="dash"><h3>Ippagunta • Ponnaluru Mandal • Prakasam</h3><div class="metrics"><div class="metric"><b id="metricHouseholds">—</b><span>Households verified</span></div><div class="metric"><b id="metricNeeds">—</b><span>Verified indicators</span></div><div class="metric"><b id="metricProjects">—</b><span>Active projects</span></div><div class="metric"><b id="metricUpdates">—</b><span>Published updates</span></div></div><div id="indicatorPublic"></div><div class="note">No unverified statistics are displayed. Figures will be published with a date, source and verification status.</div></div></div></section>
+
+<section id="villageProfile" style="background:white">
+  <div class="wrap">
+    <div class="kicker">VILLAGE INFORMATION</div>
+    <h2>Ippagunta Village Profile</h2>
+    <p id="profileIntro">Village information will be published after verification.</p>
+    <div class="grid3" id="villageProfileContent">
+      <div class="card"><h3>Education</h3><p>Information pending.</p></div>
+      <div class="card"><h3>Water &amp; Sanitation</h3><p>Information pending.</p></div>
+      <div class="card"><h3>Healthcare</h3><p>Information pending.</p></div>
+      <div class="card"><h3>Public Facilities</h3><p>Information pending.</p></div>
+      <div class="card"><h3>Community Needs</h3><p>Information pending.</p></div>
+    </div>
+    <div class="note" id="profileSource"></div>
+  </div>
+</section>
+
+<section id="projects"><div class="wrap"><div class="kicker">PROJECTS & ACTION</div><h2>From local needs to practical action.</h2><p>Initial programme ideas are not represented as completed work. Published records appear here.</p><div class="projects" id="projectPublic"><div class="card project"><div class="projectTop">📖</div><div class="projectBody"><span class="status">Proposed programme</span><h3>Learning Support</h3><p>Explore local learning needs and opportunities for children.</p></div></div><div class="card project"><div class="projectTop">💧</div><div class="projectBody"><span class="status">Needs assessment</span><h3>Clean Water & Sanitation</h3><p>Document issues and coordinate with stakeholders.</p></div></div><div class="card project"><div class="projectTop">🌿</div><div class="projectBody"><span class="status">Planning</span><h3>Healthy Village Initiative</h3><p>Plan awareness and community participation activities.</p></div></div></div></div></section>
+<section style="background:white" id="updates"><div class="wrap split"><div><div class="kicker">NEWS & UPDATES</div><h2>Progress should be visible.</h2><p>Updates will be posted with dates and supporting details.</p><div class="note">Only updates published by an authorised administrator appear here.</div></div><div id="updatesPublic"><div class="update"><span class="date">START</span><div><h3>Village baseline and listening</h3><p>Meet residents, understand priorities and record needs.</p></div></div></div></div></section>
+<section id="volunteer"><div class="wrap callout"><div><h2 data-en="Your time can help move a village forward." data-te="మీ సమయం మన గ్రామ అభివృద్ధికి తోడ్పడగలదు.">Your time can help move a village forward.</h2><p data-en="Join as a volunteer, share a skill or help us understand local needs." data-te="వాలంటీర్‌గా చేరండి, మీ నైపుణ్యాన్ని పంచుకోండి లేదా స్థానిక అవసరాలను తెలుసుకోవడంలో సహకరించండి.">Join as a volunteer, share a skill or help us understand local needs.</p></div><a class="btn" href="#contact" data-en="I want to participate →" data-te="నేను భాగస్వామ్యం కావాలనుకుంటున్నాను →">I want to participate →</a></div></section>
+<section id="transparency"><div class="wrap"><div class="kicker">TRUST & TRANSPARENCY</div><h2>Trust is built through evidence.</h2><div class="grid3"><div class="card"><span class="ico">📋</span><h3 data-en="Governance" data-te="పాలనా వ్యవస్థ">Governance</h3><p data-en="Publish governing-body details and approved policies when finalised." data-te="పాలక మండలి వివరాలు మరియు ఆమోదించిన విధానాలను ఖరారైన తర్వాత ప్రచురిస్తాము.">Publish governing-body details and approved policies when finalised.</p></div><div class="card"><span class="ico">🧾</span><h3 data-en="Financial reporting" data-te="ఆర్థిక నివేదికలు">Financial reporting</h3><p data-en="Show verified receipts, expenses and supporting reports when applicable." data-te="అవసరమైనప్పుడు ధృవీకరించిన ఆదాయ, ఖర్చుల వివరాలు మరియు సంబంధిత నివేదికలను చూపిస్తాము.">Show verified receipts, expenses and supporting reports when applicable.</p></div><div class="card"><span class="ico">📍</span><h3 data-en="Project tracking" data-te="ప్రాజెక్టుల పురోగతి">Project tracking</h3><p data-en="Record project status, dates, responsible persons and completion evidence." data-te="ప్రాజెక్టు స్థితి, తేదీలు, బాధ్యత వహించే వ్యక్తులు మరియు పనులు పూర్తయిన ఆధారాలను నమోదు చేస్తాము.">Record project status, dates, responsible persons and completion evidence.</p></div></div><div class="note">Legal status note: Do not present the society as registered or solicit tax-exempt donations until registration and applicable approvals are confirmed.</div></div></section>
+
+<section id="foundingMembers" class="village hidden">
+  <div class="wrap">
+    <div class="kicker" data-en="OUR FOUNDING TEAM" data-te="మా వ్యవస్థాపక బృందం">OUR FOUNDING TEAM</div>
+    <h2 data-en="The people behind the purpose." data-te="ఈ సంకల్పం వెనుక ఉన్న వ్యక్తులు.">The people behind the purpose.</h2>
+    <p data-en="Meet the founding members of NAVADISHA PRAJA ABHYUDAYA FOUNDATION." data-te="నవదిశ ప్రజా అభ్యుదయ ఫౌండేషన్ వ్యవస్థాపక సభ్యులను పరిచయం చేసుకుంటున్నాము.">Meet the founding members of NAVADISHA PRAJA ABHYUDAYA FOUNDATION.</p>
+    <div class="membersGrid">
+      <article class="memberCard"><div class="memberPhoto">X1</div><h3>Member X1</h3><p>Position to be added</p></article>
+      <article class="memberCard"><div class="memberPhoto">X2</div><h3>Member X2</h3><p>Position to be added</p></article>
+      <article class="memberCard"><div class="memberPhoto">X3</div><h3>Member X3</h3><p>Position to be added</p></article>
+      <article class="memberCard"><div class="memberPhoto">X4</div><h3>Member X4</h3><p>Position to be added</p></article>
+      <article class="memberCard"><div class="memberPhoto">X5</div><h3>Member X5</h3><p>Position to be added</p></article>
+      <article class="memberCard"><div class="memberPhoto">X6</div><h3>Member X6</h3><p>Position to be added</p></article>
+      <article class="memberCard"><div class="memberPhoto">X7</div><h3>Member X7</h3><p>Position to be added</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:white"><div class="wrap split"><div><div class="kicker" data-en="GET IN TOUCH" data-te="మమ్మల్ని సంప్రదించండి">GET IN TOUCH</div><h2 data-en="Let’s listen, learn and work together." data-te="విందాం, తెలుసుకుందాం, కలిసి పనిచేద్దాం.">Let’s listen, learn and work together.</h2><p data-en="Have a question, local concern or an idea to contribute? Send a message to the foundation team." data-te="మీకు ప్రశ్న, గ్రామ సమస్య లేదా సహకరించాలనే ఆలోచన ఉందా? ఫౌండేషన్ బృందానికి సందేశం పంపండి.">Have a question, local concern or an idea to contribute? Send a message to the foundation team.</p><b>NAVADISHA PRAJA ABHYUDAYA FOUNDATION</b><p>Ippagunta, Ponnaluru Mandal, Prakasam District, Andhra Pradesh, India</p><div class="note" data-en="Official contact email and phone will be published after confirmation." data-te="అధికారిక ఇమెయిల్ మరియు ఫోన్ నంబర్ నిర్ధారించిన తర్వాత ప్రచురించబడతాయి.">Official contact email and phone will be published after confirmation.</div></div><div class="card"><form id="contactForm"><div class="formgrid"><div class="field"><label>Your name</label><input id="name" required maxlength="120"></div><div class="field"><label>Phone</label><input id="phone" required maxlength="20"></div><div class="field full"><label>Email (optional)</label><input id="email" type="email" maxlength="180"></div><div class="field full"><label>How would you like to connect?</label><select id="topic"><option>Volunteer / వాలంటీర్</option><option>Village concern / గ్రామ సమస్య</option><option>Partnership / భాగస్వామ్యం</option><option>General enquiry / ఇతర సమాచారం</option></select></div><div class="field full"><label>Message</label><textarea id="message" required maxlength="3000"></textarea></div><div class="field full"><button class="btn primary" id="sendEnquiry">Submit enquiry →</button><div class="msg" id="formmsg" aria-live="polite"></div></div></div></form></div></div></section>
+<section id="adminArea" style="background:#f0f6ef"><div class="wrap"><div class="kicker">PRIVATE AREA</div><h2>NAVADISHA Admin</h2><p>Sign in with the authorised Supabase administrator account.</p><div class="adminbox" id="adminLogin"><h3>Administrator login</h3><label>Email</label><input id="adminEmail" type="email"><label>Password</label><input id="adminPassword" type="password"><button class="btn primary" id="adminSignIn">Sign in</button><div class="msg" id="adminLoginMsg"></div></div><div id="adminConsole" class="hidden"><div class="adminbox"><div class="foot"><h3>Dashboard</h3><button class="btn outline" id="adminSignOut">Sign out</button></div><p id="adminWelcome"></p><div class="msg" id="adminMsg"></div></div>
+<div class="adminbox"><h3>Create project</h3><form id="projectForm"><div class="adminrow"><div><label>Title (English)</label><input id="pTitle" required><label>Title (Telugu)</label><input id="pTitleTe"></div><div><label>Category</label><input id="pCategory"><label>Status</label><select id="pStatus"><option value="proposed">Proposed</option><option value="planning">Planning</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="on_hold">On hold</option></select></div></div><label>Description (English)</label><textarea id="pDesc" required></textarea><label>Description (Telugu)</label><textarea id="pDescTe"></textarea><label><input id="pPublish" type="checkbox" style="width:auto"> Publish publicly</label><button class="btn primary">Save project</button></form></div>
+<div class="adminbox"><h3>Publish update</h3><form id="updateForm"><div class="adminrow"><div><label>Title (English)</label><input id="uTitle" required><label>Title (Telugu)</label><input id="uTitleTe"></div><div><label>Category</label><input id="uCategory" value="General"></div></div><label>Content (English)</label><textarea id="uContent" required></textarea><label>Content (Telugu)</label><textarea id="uContentTe"></textarea><label><input id="uPublish" type="checkbox" style="width:auto"> Publish publicly</label><button class="btn primary">Save update</button></form></div>
+<div class="adminbox"><h3>Village indicator</h3><form id="indicatorForm"><div class="adminrow"><div><label>Indicator name (English)</label><input id="iName" required><label>Indicator name (Telugu)</label><input id="iNameTe"></div><div><label>Value</label><input id="iValue" type="number" step="any" required><label>Unit</label><input id="iUnit"></div></div><label>Source / evidence</label><input id="iSource" required><label><input id="iVerified" type="checkbox" style="width:auto"> Verified</label><button class="btn primary">Save indicator</button></form></div>
+
+<div class="adminbox">
+  <h3>Edit Ippagunta Village Profile</h3>
+  <form id="villageProfileForm">
+    <label>Village introduction (English)</label><textarea id="vpIntro"></textarea>
+    <label>Village introduction (Telugu)</label><textarea id="vpIntroTe"></textarea>
+    <label>Education (English)</label><textarea id="vpEducation"></textarea>
+    <label>Education (Telugu)</label><textarea id="vpEducationTe"></textarea>
+    <label>Water &amp; Sanitation (English)</label><textarea id="vpWater"></textarea>
+    <label>Water &amp; Sanitation (Telugu)</label><textarea id="vpWaterTe"></textarea>
+    <label>Healthcare (English)</label><textarea id="vpHealth"></textarea>
+    <label>Healthcare (Telugu)</label><textarea id="vpHealthTe"></textarea>
+    <label>Public Facilities (English)</label><textarea id="vpFacilities"></textarea>
+    <label>Public Facilities (Telugu)</label><textarea id="vpFacilitiesTe"></textarea>
+    <label>Community Needs (English)</label><textarea id="vpNeeds"></textarea>
+    <label>Community Needs (Telugu)</label><textarea id="vpNeedsTe"></textarea>
+    <label>Source / Verification notes</label><textarea id="vpSource"></textarea>
+    <label><input type="checkbox" id="vpPublish" style="width:auto"> Publish village profile publicly</label>
+    <button class="btn primary" type="submit">Save Village Profile</button>
+    <div class="msg" id="vpMsg" aria-live="polite"></div>
+  </form>
+</div>
+
+
+<div class="adminbox">
+  <h3>Founding Members – Public Visibility</h3>
+  <p>Seven temporary member cards (X1–X7) are prepared. Add names, positions and photos later. Keep this section unpublished until the details are ready.</p>
+  <button class="btn primary" id="membersPublishBtn" type="button">Publish Founding Members</button>
+  <div class="msg" id="membersPublishMsg" aria-live="polite"></div>
+</div>
+
+<div class="adminbox"><h3>Volunteer enquiries</h3><div id="enquiryList"></div></div><div class="adminbox"><h3>Existing records</h3><div id="contentList"></div></div></div></div></section>
+</main>
+<footer>
+  <div class="wrap foot footerGrid">
+    <div>
+      <b style="font-size:20px;color:white">NAVADISHA</b>
+      <p data-en="Working with people for inclusive, practical and transparent village development."
+         data-te="సమగ్ర, ఆచరణాత్మక మరియు పారదర్శక గ్రామాభివృద్ధి కోసం ప్రజలతో కలిసి పనిచేస్తున్నాము.">Working with people for inclusive, practical and transparent village development.</p>
+      <small data-en="Ippagunta · Ponnaluru Mandal · Prakasam District · Andhra Pradesh"
+             data-te="ఇప్పగుంట · పొన్నలూరు మండలం · ప్రకాశం జిల్లా · ఆంధ్రప్రదేశ్">Ippagunta · Ponnaluru Mandal · Prakasam District · Andhra Pradesh</small>
+    </div>
+    <div>
+      <b data-en="Explore" data-te="మరింత తెలుసుకోండి">Explore</b>
+      <p><a href="#about" data-en="About" data-te="మా గురించి">About</a> · <a href="#focus" data-en="Our work" data-te="మా కార్యక్రమాలు">Our work</a></p>
+      <p><a href="#villageProfile" data-en="Village profile" data-te="గ్రామ వివరాలు">Village profile</a> · <a href="#foundingMembers" data-en="Founding members" data-te="వ్యవస్థాపక సభ్యులు">Founding members</a></p>
+      <p><a href="#contact" data-en="Contact" data-te="సంప్రదించండి">Contact</a> · <a href="#volunteer" data-en="Volunteer" data-te="వాలంటీర్">Volunteer</a></p>
+    </div>
+    <div>
+      <b data-en="Our commitment" data-te="మా నిబద్ధత">Our commitment</b>
+      <p data-en="No unverified impact claims. No hidden project status."
+         data-te="ధృవీకరించని ఫలితాల ప్రకటనలు ఉండవు. ప్రాజెక్టుల స్థితిని దాచము.">No unverified impact claims. No hidden project status.</p>
+      <p data-en="We value community participation, accountability and clear communication."
+         data-te="ప్రజల భాగస్వామ్యం, జవాబుదారీతనం మరియు స్పష్టమైన సమాచారానికి మేము ప్రాధాన్యత ఇస్తాము.">We value community participation, accountability and clear communication.</p>
+    </div>
+  </div>
+  <div class="wrap footerBottom">
+    <span>© <span id="year"></span> NAVADISHA PRAJA ABHYUDAYA FOUNDATION</span>
+    <a href="#home" data-en="Back to top ↑" data-te="పైకి వెళ్లండి ↑">Back to top ↑</a>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const $=id=>document.getElementById(id),safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let lang='en';
+$('year').textContent=new Date().getFullYear();$('langBtn').onclick=()=>{lang=lang==='en'?'te':'en';document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);$('langBtn').textContent=lang==='en'?'తెలుగు':'English';renderPublic();loadVillageProfile();};
+$('menuBtn').onclick=()=>{const opened=$('navlinks').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',String(opened));};
+$('navlinks').querySelectorAll('a').forEach(a=>a.onclick=()=>{$('navlinks').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false');});
+const SUPABASE_URL='https://zgwibwnimbdqlhehusyl.supabase.co',SUPABASE_PUBLISHABLE_KEY='sb_publishable_PGKfnAGjIVRyfqTO6qyHTw_j_ejxDeR';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const say=(id,s)=>$(id).textContent=s,choose=(en,te)=>lang==='te'&&te?te:en;
+
+async function loadFoundingMembers() {
+  const section = $('foundingMembers');
+  const { data, error } = await db.from('site_sections')
+    .select('is_published').eq('section_key', 'founding_members').maybeSingle();
+  if (error || !data || !data.is_published) {
+    section.classList.add('hidden');
+    return;
+  }
+  section.classList.remove('hidden');
+}
+async function setFoundingMembersVisibility() {
+  const button = $('membersPublishBtn');
+  button.disabled = true;
+  const { data, error } = await db.from('site_sections')
+    .select('is_published').eq('section_key', 'founding_members').maybeSingle();
+  if (error || !data) {
+    say('membersPublishMsg', 'Could not read publishing status. Check the setup SQL and try again.');
+    button.disabled = false;
+    return;
+  }
+  const next = !data.is_published;
+  const { error: saveError } = await db.from('site_sections')
+    .update({ is_published: next, updated_at: new Date().toISOString() })
+    .eq('section_key', 'founding_members');
+  button.disabled = false;
+  if (saveError) {
+    say('membersPublishMsg', 'Update failed: ' + saveError.message);
+    return;
+  }
+  say('membersPublishMsg', next ? 'Founding Members section is now published.' : 'Founding Members section is now unpublished.');
+  await loadFoundingMembers();
+  button.textContent = next ? 'Unpublish Founding Members' : 'Publish Founding Members';
+}
+$('membersPublishBtn').onclick = setFoundingMembersVisibility;
+
+async function renderPublic(){const [p,u,i]=await Promise.all([db.from('projects').select('id,title,title_te,description,description_te,status').eq('is_published',true).order('created_at',{ascending:false}),db.from('updates').select('id,title,title_te,content,content_te,published_at').eq('is_published',true).order('published_at',{ascending:false}),db.from('village_indicators').select('indicator_name,indicator_name_te,indicator_value,unit,verified_on').eq('verified',true).order('created_at',{ascending:false})]);let ps=p.data||[],us=u.data||[],is=i.data||[];if(ps.length)$('projectPublic').innerHTML=ps.map(x=>'<article class="card project"><div class="projectTop">🌱</div><div class="projectBody"><span class="status">'+safe(x.status.replaceAll('_',' '))+'</span><h3>'+safe(choose(x.title,x.title_te))+'</h3><p>'+safe(choose(x.description,x.description_te))+'</p></div></article>').join('');if(us.length)$('updatesPublic').innerHTML=us.map(x=>'<div class="update"><span class="date">'+(x.published_at?safe(new Date(x.published_at).toLocaleDateString()):'UPDATE')+'</span><div><h3>'+safe(choose(x.title,x.title_te))+'</h3><p>'+safe(choose(x.content,x.content_te))+'</p></div></div>').join('');$('metricHouseholds').textContent=is.find(x=>/household/i.test(x.indicator_name))?.indicator_value??'—';$('metricNeeds').textContent=is.length;$('metricProjects').textContent=ps.filter(x=>x.status==='in_progress').length;$('metricUpdates').textContent=us.length;$('indicatorPublic').innerHTML=is.map(x=>'<div class="adminitem"><b>'+safe(choose(x.indicator_name,x.indicator_name_te))+'</b><span>'+safe(x.indicator_value)+' '+safe(x.unit)+' · '+safe(x.verified_on||'')+'</span></div>').join('');}
+$('contactForm').onsubmit=async e=>{e.preventDefault();$('sendEnquiry').disabled=true;say('formmsg','Submitting…');let {error}=await db.from('volunteer_enquiries').insert({full_name:$('name').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim()||null,village:'Ippagunta',interests:$('topic').value,message:$('message').value.trim(),status:'new'});$('sendEnquiry').disabled=false;if(error){say('formmsg','Submission failed. Please try again later.');console.error(error);}else{e.target.reset();say('formmsg','Thank you. Your enquiry has been submitted.');}};
+$('adminSignIn').onclick=async()=>{say('adminLoginMsg','Signing in…');let {data,error}=await db.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPassword').value});if(error){say('adminLoginMsg','Login failed. Check your credentials.');return;}await checkAdmin(data.user);};
+async function checkAdmin(user){let {data,error}=await db.from('admin_profiles').select('full_name,role,is_active').eq('user_id',user.id).maybeSingle();if(error||!data||!data.is_active){await db.auth.signOut();say('adminLoginMsg','This account is not authorised as an active administrator.');return;}$('adminLogin').classList.add('hidden');$('adminConsole').classList.remove('hidden');$('adminWelcome').textContent='Signed in: '+(data.full_name||user.email)+' • '+data.role;await loadAdmin();await loadVillageProfile();await syncMembersPublishButton();}
+$('adminSignOut').onclick=async()=>{await db.auth.signOut();$('adminConsole').classList.add('hidden');$('adminLogin').classList.remove('hidden');say('adminLoginMsg','Signed out.');};
+async function syncMembersPublishButton() {
+  const { data, error } = await db.from('site_sections')
+    .select('is_published').eq('section_key', 'founding_members').maybeSingle();
+  if (!error && data) $('membersPublishBtn').textContent =
+    data.is_published ? 'Unpublish Founding Members' : 'Publish Founding Members';
+}
+async function loadAdmin() {
+    const [v, p, u, i, profile] = await Promise.all([
+        db.from('volunteer_enquiries')
+            .select('id,full_name,phone,email,interests,message,status')
+            .order('created_at', { ascending: false }).limit(100),
+        db.from('projects')
+            .select('id,title,status,is_published')
+            .order('created_at', { ascending: false }),
+        db.from('updates')
+            .select('id,title,is_published')
+            .order('created_at', { ascending: false }),
+        db.from('village_indicators')
+            .select('id,indicator_name,indicator_value,unit,verified')
+            .order('created_at', { ascending: false }),
+        db.from('village_profile')
+            .select('is_published,updated_at')
+            .eq('id', true)
+            .maybeSingle()
+    ]);
+
+    if (v.error) {
+        say('adminMsg', 'Could not load enquiries: ' + v.error.message);
+        return;
+    }
+
+    $('enquiryList').innerHTML = (v.data || []).map(x =>
+        `<div class="adminitem">
+            <span><b>${safe(x.full_name)}</b> · ${safe(x.phone)}
+            <br>${safe(x.email || '')} · ${safe(x.interests)}
+            <p>${safe(x.message)}</p></span>
+            <select data-enq="${safe(x.id)}">
+                <option value="new" ${x.status === 'new' ? 'selected' : ''}>new</option>
+                <option value="contacted" ${x.status === 'contacted' ? 'selected' : ''}>contacted</option>
+                <option value="approved" ${x.status === 'approved' ? 'selected' : ''}>approved</option>
+                <option value="closed" ${x.status === 'closed' ? 'selected' : ''}>closed</option>
+            </select>
+        </div>`
+    ).join('') || 'No enquiries yet.';
+
+    $('enquiryList').querySelectorAll('[data-enq]').forEach(el => {
+        el.onchange = async () => {
+            const { error } = await db.from('volunteer_enquiries')
+                .update({ status: el.value }).eq('id', el.dataset.enq);
+            say('adminMsg', error
+                ? 'Update failed: ' + error.message
+                : 'Enquiry status updated.');
+        };
+    });
+
+    const rows = [
+        ...(p.data || []).map(x => ({
+            k: 'projects', n: x.title, s: x.is_published ? 'published' : 'draft', id: x.id
+        })),
+        ...(u.data || []).map(x => ({
+            k: 'updates', n: x.title, s: x.is_published ? 'published' : 'draft', id: x.id
+        })),
+        ...(i.data || []).map(x => ({
+            k: 'village_indicators', n: x.indicator_name,
+            s: x.verified ? 'verified' : 'unverified', id: x.id
+        }))
+    ];
+
+    let profileRow = '';
+    if (profile.error) {
+        console.error('Could not load village profile status:', profile.error);
+        profileRow = `<div class="adminitem">
+            <span><b>Village Profile · Ippagunta</b> (status unavailable)</span>
+            <button type="button" id="editVillageProfile">Open editor</button>
+        </div>`;
+    } else {
+        const profileStatus = profile.data
+            ? (profile.data.is_published ? 'published' : 'draft')
+            : 'not created';
+        const updated = profile.data?.updated_at
+            ? ' · saved ' + safe(new Date(profile.data.updated_at).toLocaleString())
+            : '';
+        profileRow = `<div class="adminitem">
+            <span><b>Village Profile · Ippagunta</b> (${profileStatus})${updated}</span>
+            <button type="button" id="editVillageProfile">Edit</button>
+        </div>`;
+    }
+
+    $('contentList').innerHTML = profileRow + (
+        rows.map(x => `<div class="adminitem">
+            <span>${safe(x.k)} · ${safe(x.n)} (${safe(x.s)})</span>
+            <button type="button" data-table="${safe(x.k)}" data-id="${safe(x.id)}">Delete</button>
+        </div>`).join('') || '<div class="adminitem">No other records yet.</div>'
+    );
+
+    $('editVillageProfile').onclick = async () => {
+        await loadVillageProfile();
+        $('villageProfileForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        say('adminMsg', 'Village Profile editor opened.');
+    };
+
+    $('contentList').querySelectorAll('[data-table]').forEach(el => {
+        el.onclick = async () => {
+            if (!confirm('Delete this record?')) return;
+            const { error } = await db.from(el.dataset.table)
+                .delete().eq('id', el.dataset.id);
+            say('adminMsg', error
+                ? 'Delete failed: ' + error.message
+                : 'Record deleted.');
+            if (!error) {
+                await loadAdmin();
+                await renderPublic();
+            }
+        };
+    });
+}
+
+$('projectForm').onsubmit=async e=>{e.preventDefault();let {error}=await db.from('projects').insert({title:$('pTitle').value.trim(),title_te:$('pTitleTe').value.trim()||null,description:$('pDesc').value.trim(),description_te:$('pDescTe').value.trim()||null,category:$('pCategory').value.trim()||'General',village:'Ippagunta',status:$('pStatus').value,is_published:$('pPublish').checked});say('adminMsg',error?'Project save failed: '+error.message:'Project saved.');if(!error){e.target.reset();await loadAdmin();await renderPublic();}};
+$('updateForm').onsubmit=async e=>{e.preventDefault();let pub=$('uPublish').checked,{error}=await db.from('updates').insert({title:$('uTitle').value.trim(),title_te:$('uTitleTe').value.trim()||null,content:$('uContent').value.trim(),content_te:$('uContentTe').value.trim()||null,category:$('uCategory').value.trim()||'General',is_published:pub,published_at:pub?new Date().toISOString():null});say('adminMsg',error?'Update save failed: '+error.message:'Update saved.');if(!error){e.target.reset();await loadAdmin();await renderPublic();}};
+$('indicatorForm').onsubmit=async e=>{e.preventDefault();let ver=$('iVerified').checked,{error}=await db.from('village_indicators').insert({indicator_name:$('iName').value.trim(),indicator_name_te:$('iNameTe').value.trim()||null,indicator_value:Number($('iValue').value),unit:$('iUnit').value.trim()||'',source:$('iSource').value.trim(),verified:ver,verified_on:ver?new Date().toISOString().slice(0,10):null});say('adminMsg',error?'Indicator save failed: '+error.message:'Indicator saved.');if(!error){e.target.reset();await loadAdmin();await renderPublic();}};
+
+async function loadVillageProfile() {
+    const { data, error } = await db
+        .from('village_profile')
+        .select('*')
+        .eq('id', true)
+        .maybeSingle();
+
+    if (error) {
+        console.error('Village profile load error:', error);
+        return;
+    }
+
+    const fields = {
+        vpIntro: 'introduction',
+        vpIntroTe: 'introduction_te',
+        vpEducation: 'education',
+        vpEducationTe: 'education_te',
+        vpWater: 'water_sanitation',
+        vpWaterTe: 'water_sanitation_te',
+        vpHealth: 'healthcare',
+        vpHealthTe: 'healthcare_te',
+        vpFacilities: 'public_facilities',
+        vpFacilitiesTe: 'public_facilities_te',
+        vpNeeds: 'community_needs',
+        vpNeedsTe: 'community_needs_te',
+        vpSource: 'source_notes'
+    };
+
+    if (data) {
+        Object.entries(fields).forEach(([element, column]) => {
+            const input = $(element);
+            if (input) input.value = data[column] || '';
+        });
+        if ($('vpPublish')) $('vpPublish').checked = data.is_published === true;
+    }
+
+    const profileSection = $('villageProfile');
+    if (!data || data.is_published !== true) {
+        profileSection.classList.add('hidden');
+        return;
+    }
+
+    profileSection.classList.remove('hidden');
+    $('profileIntro').textContent = choose(data.introduction, data.introduction_te) || '';
+    const sections = [
+        ['Education', data.education, data.education_te],
+        ['Water & Sanitation', data.water_sanitation, data.water_sanitation_te],
+        ['Healthcare', data.healthcare, data.healthcare_te],
+        ['Public Facilities', data.public_facilities, data.public_facilities_te],
+        ['Community Needs', data.community_needs, data.community_needs_te]
+    ];
+
+    $('villageProfileContent').innerHTML = sections.map(([title, en, te]) =>
+        `<div class="card"><h3>${safe(title)}</h3><p>${safe(choose(en, te) || 'Information not yet available.')}</p></div>`
+    ).join('');
+
+    $('profileSource').textContent = data.source_notes
+        ? 'Source / Notes: ' + data.source_notes
+        : '';
+}
+
+$('villageProfileForm').onsubmit = async e => {
+    e.preventDefault();
+
+    const record = {
+        id: true,
+        village_name: 'Ippagunta',
+        mandal: 'Ponnaluru',
+        district: 'Prakasam',
+        state: 'Andhra Pradesh',
+        introduction: $('vpIntro').value.trim(),
+        introduction_te: $('vpIntroTe').value.trim(),
+        education: $('vpEducation').value.trim(),
+        education_te: $('vpEducationTe').value.trim(),
+        water_sanitation: $('vpWater').value.trim(),
+        water_sanitation_te: $('vpWaterTe').value.trim(),
+        healthcare: $('vpHealth').value.trim(),
+        healthcare_te: $('vpHealthTe').value.trim(),
+        public_facilities: $('vpFacilities').value.trim(),
+        public_facilities_te: $('vpFacilitiesTe').value.trim(),
+        community_needs: $('vpNeeds').value.trim(),
+        community_needs_te: $('vpNeedsTe').value.trim(),
+        source_notes: $('vpSource').value.trim(),
+        is_published: $('vpPublish').checked,
+        updated_at: new Date().toISOString()
+    };
+
+    say('vpMsg', 'Saving village profile…');
+    const { error } = await db
+        .from('village_profile')
+        .upsert(record, { onConflict: 'id' });
+
+    if (error) {
+        console.error('Village profile save error:', error);
+        say('vpMsg', 'Save failed: ' + error.message);
+        return;
+    }
+
+    say('vpMsg', 'Village profile saved successfully.');
+    await loadVillageProfile();
+    await loadAdmin();
+};
+
+db.auth.getSession().then(({data})=>{if(data.session)checkAdmin(data.session.user);});renderPublic();loadVillageProfile();loadFoundingMembers();
+</script></body></html>
